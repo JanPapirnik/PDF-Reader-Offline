@@ -1,0 +1,28 @@
+plugins { id "com.android.application" }
+android {
+    namespace "cz.pdfctecka"
+    compileSdk 35
+    defaultConfig {
+        applicationId "cz.pdfctecka"
+        minSdk 29
+        targetSdk 35
+        versionCode 3
+        versionName "1.2"
+    }
+    // Podpisový klíč není v repozitáři, viz README / signing key is not in the repository
+    def keyFile = rootProject.file("keystore.properties")
+    if (keyFile.exists()) {
+        def key = new Properties()
+        keyFile.withInputStream { key.load(it) }
+        signingConfigs {
+            local {
+                storeFile rootProject.file(key.storeFile)
+                storePassword key.storePassword
+                keyAlias key.keyAlias
+                keyPassword key.keyPassword
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.local } }
+    }
+    compileOptions { sourceCompatibility 17; targetCompatibility 17 }
+}

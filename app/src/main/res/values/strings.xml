@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">PDF Čtečka</string>
+    <string name="open">Otevřít PDF</string>
+    <string name="save">Uložit</string>
+    <string name="share">Sdílet</string>
+    <string name="delete">Smazat</string>
+    <string name="cancel">Zrušit</string>
+    <string name="loading">Načítám…</string>
+    <string name="empty">Zatím nemáte uložené žádné PDF.\n\nOtevřete soubor a klepněte na Uložit.</string>
+    <string name="saved">Uloženo do Stažené/PDF Čtečka</string>
+    <string name="save_failed">Uložení se nezdařilo: %1$s</string>
+    <string name="open_failed">Soubor nelze otevřít. Může být poškozený.</string>
+    <string name="encrypted">PDF chráněná heslem lze otevřít až od Androidu 15.</string>
+    <string name="go_to">Přejít na stranu (1–%1$d)</string>
+    <string name="delete_q">Smazat soubor %1$s z telefonu?</string>
+    <string name="delete_failed">Soubor se nepodařilo smazat.</string>
+    <string name="password">Heslo</string>
+    <string name="password_needed">PDF je chráněné heslem</string>
+    <string name="password_wrong">Nesprávné heslo, zkuste to znovu</string>
+    <string name="open_locked">Otevřít</string>
+    <string name="night">Noc</string>
+    <string name="day">Den</string>
+</resources>
