@@ -1,5 +1,7 @@
 name: macOS
 on:
+  push:
+    paths: ["macos/**", ".github/workflows/macos.yml"]
   workflow_dispatch:
 permissions:
   contents: read
