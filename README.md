@@ -19,7 +19,12 @@ Jednoduchá offline čtečka PDF pro Android 10 a novější. Bez reklam, bez in
 - PDF chráněná heslem (Android 15+)
 - otevření souborů z jiných aplikací
 
-**Download / Stáhnout APK:** [Releases](https://github.com/JanPapirnik/PDF-Reader-Offline/releases)
+## Download / Stáhnout
+
+| | APK | Popis / Description |
+|---|---|---|
+| **CZECH** | [PDF-Reader-CZECH-1.2.apk](CZECH/PDF-Reader-CZECH-1.2.apk) | [Česká verze](CZECH/README.md) |
+| **ANG** | [PDF-Reader-ANG-1.3.apk](ANG/PDF-Reader-ANG-1.3.apk) | [English version](ANG/README.md) |
 
 ## Sestavení / Build
 
