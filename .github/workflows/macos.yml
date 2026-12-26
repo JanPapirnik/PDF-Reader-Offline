@@ -1,0 +1,31 @@
+name: macOS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: macos/build.sh
+      - name: Spuštění a snímky
+        run: |
+          cd macos/build
+          for night in false true; do
+            defaults write cz.pdfctecka.mac night -bool $night
+            open -a "$PWD/PDF Reader.app" ../Tests/test.pdf
+            sleep 8
+            pgrep -x PDFReader
+            screencapture -x "night-$night.png"
+            pkill -x PDFReader
+            sleep 2
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PDF-Reader-macOS
+          path: |
+            macos/build/*.zip
+            macos/build/*.png
