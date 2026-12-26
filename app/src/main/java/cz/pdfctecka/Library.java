@@ -17,7 +17,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/** PDF uložená ve veřejné složce Download/PDF Čtečka (bez nutnosti oprávnění). */
+/** PDF uložená ve veřejné složce Download/PDF Čtečka (anglicky PDF Reader) (bez nutnosti oprávnění). */
 final class Library {
     static final class Item {
         final Uri uri; final String name; final long size; final long modified;
@@ -25,8 +25,6 @@ final class Library {
             this.uri = uri; this.name = name; this.size = size; this.modified = modified;
         }
     }
-
-    private static final String DIR = Environment.DIRECTORY_DOWNLOADS + "/PDF Čtečka";
 
     private Library() {}
 
@@ -50,7 +48,8 @@ final class Library {
         ContentValues v = new ContentValues();
         v.put(Downloads.DISPLAY_NAME, name.toLowerCase(java.util.Locale.ROOT).endsWith(".pdf") ? name : name + ".pdf");
         v.put(Downloads.MIME_TYPE, "application/pdf");
-        v.put(Downloads.RELATIVE_PATH, DIR);
+        v.put(Downloads.RELATIVE_PATH,
+                Environment.DIRECTORY_DOWNLOADS + "/" + c.getString(R.string.folder));
         v.put(Downloads.IS_PENDING, 1);
         Uri uri = r.insert(Downloads.EXTERNAL_CONTENT_URI, v);
         if (uri == null) throw new IOException("MediaStore");

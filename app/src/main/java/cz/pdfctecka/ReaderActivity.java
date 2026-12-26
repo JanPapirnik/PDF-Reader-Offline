@@ -42,7 +42,7 @@ public class ReaderActivity extends Activity {
     private Button save;
     private volatile PdfRenderer renderer; // zapisuje jen worker
     private volatile File file;
-    private String name = "dokument.pdf";
+    private String name;
     private String positionKey;
     private AlertDialog passwordDialog;
 
@@ -199,7 +199,7 @@ public class ReaderActivity extends Activity {
         } catch (RuntimeException ignored) {
             // Poskytovatel nemusí název podporovat.
         }
-        return "dokument.pdf";
+        return getString(R.string.default_name);
     }
 
     private void save() {
@@ -207,7 +207,7 @@ public class ReaderActivity extends Activity {
         worker.execute(() -> {
             String err = null;
             try {
-                Library.save(getApplicationContext(), file, name);
+                Library.save(this, file, name);
             } catch (IOException | RuntimeException e) {
                 err = String.valueOf(e.getMessage());
             }

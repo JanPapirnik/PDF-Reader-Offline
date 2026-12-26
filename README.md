@@ -1,3 +1,15 @@
+# PDF Reader
+
+A simple offline PDF reader for Android 10 and newer. No ads, no internet, no permissions.
+
+- zoom, jump to page, remembers the last page, night reading
+- save to Downloads, share and delete
+- password-protected PDFs (Android 15+)
+- open files from other apps
+- English and Czech, following the phone language
+
+---
+
 # PDF Čtečka
 
 Jednoduchá offline čtečka PDF pro Android 10 a novější. Bez reklam, bez internetu, bez oprávnění.

@@ -6,8 +6,8 @@ android {
         applicationId "cz.pdfctecka"
         minSdk 29
         targetSdk 35
-        versionCode 3
-        versionName "1.2"
+        versionCode 4
+        versionName "1.3"
     }
     // Podpisový klíč není v repozitáři, viz README / signing key is not in the repository
     def keyFile = rootProject.file("keystore.properties")
